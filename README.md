@@ -34,7 +34,46 @@ Estimation : 1000 étudiants / 10 délégués x 3 secondes par scan = 5 minutes.
 - Un nouveau code est créé à chaque séance et expire à la fin de l'appel.
 - L'enseignant peut contrôler des photos au hasard.
 - Un étudiant sans téléphone est coché manuellement.
+## Exigences fonctionnelles
+- **EF1 :** l'étudiant s'inscrit avec son nom, son matricule et sa photo.
+- **EF2 :** le système lie un matricule à un seul téléphone.
+- **EF3 :** l'enseignant crée une séance, puis démarre et ferme l'appel.
+- **EF4 :** l'étudiant confirme sa présence avec son empreinte.
+- **EF5 :** le délégué collecte les présences par QR code ou Bluetooth.
+- **EF6 :** le délégué transmet sa liste à l'enseignant.
+- **EF7 :** le système fusionne les listes et supprime les doublons.
+- **EF8 :** l'enseignant coche manuellement un étudiant sans téléphone.
+- **EF9 :** le système affiche les présents et les absents.
+- **EF10 :** l'enseignant exporte la liste en Excel ou PDF.
 
+## Exigences non fonctionnelles
+- **Performance :** appel de 1000 étudiants en 5 minutes maximum.
+- **Disponibilité :** l'appel fonctionne sans Internet.
+- **Sécurité :** le QR code change régulièrement et expire à la fin de l'appel.
+- **Confidentialité :** l'empreinte n'est ni lue ni stockée par l'application.
+- **Fiabilité :** aucune présence enregistrée n'est perdue si l'application se ferme.
+- **Simplicité :** l'étudiant valide sa présence en quelques secondes.
+- **Compatibilité :** un code PIN remplace l'empreinte si le téléphone n'a pas de capteur.
+
+## Cas d'utilisation
+
+| Acteur | Actions |
+|---|---|
+| Étudiant | S'inscrire, confirmer sa présence, afficher son QR code |
+| Délégué | Scanner les QR codes, transmettre sa liste |
+| Enseignant | Démarrer et fermer l'appel, corriger une présence, contrôler les photos, exporter la liste |
+
+### Cas principal : confirmer sa présence
+- **Acteurs :** étudiant, délégué
+- **Précondition :** l'étudiant est inscrit et l'appel est ouvert.
+- **Scénario :**
+  1. L'étudiant ouvre l'application et pose son doigt.
+  2. Il coche **Présent** et valide avec **OK**.
+  3. L'application affiche son QR code.
+  4. Le délégué scanne le code.
+  5. Le délégué transmet sa liste à l'enseignant.
+- **Exceptions :** empreinte refusée, appel fermé, étudiant déjà enregistré, téléphone absent.
+- **Résultat :** la présence est enregistrée une seule fois.
 ## Technologies prévues
 - **Application :** Flutter
 - **Base de données locale :** SQLite
